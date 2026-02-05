@@ -1,0 +1,17 @@
+[project]
+name = "print-stats"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0.0",
+    "pywin32>=311",
+    "selenium>=4.40.0",
+    "webdriver-manager>=4.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.14",
+]
