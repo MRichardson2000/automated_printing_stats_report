@@ -32,7 +32,7 @@ def wait_for(wait, xpath, description):
 
 def extract_printing_stats():
     """Uses Selenium to automate opening the website, clicking reports, sample data and then export"""
-    URL = "https://ecology.uk.uniflowonline.com"
+    URL = ""
     options = webdriver.ChromeOptions()
     options.add_argument("--start-maximized")
     driver = webdriver.Chrome(
@@ -96,10 +96,8 @@ def clean_and_overwrite_file(file_path: str) -> None:
     df_this_month.to_csv(file_path, index=False)
 
 
-def send_to_stakeholder(
-    file_path: str, stakeholder: str = "lara.clarkson@ecology.co.uk"
-) -> None:
-    """This sends the attachment to the stakeholder. Currently it's Lara but if this changes just
+def send_to_stakeholder(file_path: str, stakeholder: str = "") -> None:
+    """This sends the attachment to the stakeholder. Currently it's _ but if this changes just
     change the argument passed in or overwrite when you call this function in the main"""
     outlook = win32.Dispatch("outlook.application")
     mail = outlook.CreateItem(0)
@@ -110,13 +108,14 @@ def send_to_stakeholder(
 
     Please see attached for this months printing stats
 
-    Marcus
+    X
     """
     mail.Attachments.Add(file_path)
     mail.Send()
 
+
 def remove_csv(file_path: str) -> None:
-    '''To clean things up we then remove the file so it can run again next month'''
+    """To clean things up we then remove the file so it can run again next month"""
     if os.path.exists(file_path):
         os.remove(file_path)
 
@@ -128,7 +127,6 @@ def main() -> None:
     clean_and_overwrite_file(renamed_file)
     send_to_stakeholder(renamed_file)
     remove_csv(renamed_file)
-
 
 
 if __name__ == "__main__":

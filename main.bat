@@ -1,0 +1,1 @@
+C:\Users\USERNAME\AppData\Local\Programs\Python\Python313\python.exe C:\Utilities\Python\print_stats\main.py
